@@ -4,6 +4,10 @@ morloc_idr <- function(x) x
 
 morloc_not <- function(x) !x
 
+morloc_isNull <- function(x) is.null(x)
+
+morloc_require <- function(x) x
+
 morloc_size_str <- function(x){
   nchar(x)
 }
@@ -117,7 +121,20 @@ morloc_eq <- function(x, y) {
   isTRUE(all(bit64::as.integer64(x) == bit64::as.integer64(y)))
 }
 
-morloc_le <- function(x, y) x <= y
+morloc_ne <- function(x, y) !morloc_eq(x, y)
+
+morloc_le <- function(x, y) {
+  if (is.atomic(x) && is.atomic(y) && length(x) == 1 && length(y) == 1) {
+    return(x <= y)
+  }
+  n <- min(length(x), length(y))
+  for (i in seq_len(n)) {
+    if (!morloc_eq(x[[i]], y[[i]])) {
+      return(morloc_le(x[[i]], y[[i]]))
+    }
+  }
+  length(x) <= length(y)
+}
 
 # --- Arithmetic operations ---
 
