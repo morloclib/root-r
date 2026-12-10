@@ -1,4 +1,4 @@
-module test-root-r (test)
+module root-r.test (test)
 
 import root.test (rootSuite)
 import root-r
