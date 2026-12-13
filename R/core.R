@@ -225,7 +225,12 @@ morloc_at <- function(i, xs) {
   # __access_index__ takes ?Int64 to match __to_index__'s return shape,
   # but a NULL index has no semantic meaning at runtime.
   if (is.null(i)) stop("morloc_at: index is NULL")
-  if (i < 0) i <- i + length(xs)
+  n <- length(xs)
+  j <- if (i < 0) i + n else i
+  if (j < 0 || j >= n) {
+    stop(sprintf("index %d out of range for a list of length %d", as.integer(i), n))
+  }
+  i <- j
   if (is.list(xs)) {
     xs[[i + 1]]
   } else {
