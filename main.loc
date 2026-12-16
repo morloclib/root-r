@@ -309,6 +309,21 @@ instance RealLike Int
 -- TotalInto: lossless total conversions. R has three numeric runtimes
 -- (integer, numeric, bit64); target-driven dispatch picks the right cast.
 
+instance TotalInto Bool U8
+       , TotalInto Bool U16
+       , TotalInto Bool I8
+       , TotalInto Bool I16
+       , TotalInto Bool Int where
+  %inline source R from "R/core.R" ("morloc_into_integer" as into)
+
+instance TotalInto Bool U32
+       , TotalInto Bool U64
+       , TotalInto Bool I32 where
+  %inline source R from "R/core.R" ("morloc_into_numeric" as into)
+
+instance TotalInto Bool I64 where
+  %inline source R from "R/core.R" ("morloc_into_bit64" as into)
+
 instance TotalInto U8 U16 where
   %inline source R from "R/core.R" ("morloc_into_integer" as into)
 
